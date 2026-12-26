@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-bg: #FFF8FB;
+  --color-pink-primary: #E8A6C1;
+  --color-pink-soft: #FCE4ED;
+  --color-rose-deep: #C87596;
+  --color-mauve-text: #795467;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg: #FFF8FB;
+  --primary: #E8A6C1;
+  --soft-pink: #FCE4ED;
+  --rose: #C87596;
+  --text: #795467;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #FFF8FB;
+  color: #795467;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Soft dreamy custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8FB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8A6C1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C87596;
+}
