@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX, Music } from 'lucide-react';
 
-const PRIMARY_TRACK = '/music/birthday.mp3';
-const FALLBACK_TRACK = "/music/Taylor Swift - Mine (Taylor's Version).mp3";
+const PRIMARY_TRACK = "/music/Taylor Swift - Mine (Taylor's Version).mp3";
+const FALLBACK_TRACK = '/music/birthday.mp3';
 
 export default function MusicPlayer() {
   const audioRef = useRef(null);

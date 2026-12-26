@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Camera, Heart } from 'lucide-react';
 import PhotoGallery from '../components/PhotoGallery';
@@ -54,13 +53,13 @@ export default function Memories() {
         <p className="mt-1.5 text-sm text-[#795467]/80">
           Setelah mengenang momen bersama, yuk buat satu harapan indah untuk tahun barumu.
         </p>
-        <Link
-          to="/wish"
+        <a
+          href="#wish"
           className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E8A6C1] to-[#C87596] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
         >
           Make a Wish
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </a>
       </motion.div>
     </motion.section>
   );

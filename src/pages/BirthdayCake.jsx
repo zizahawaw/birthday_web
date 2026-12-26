@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, RotateCcw, Sparkles, Wind, MailOpen, ArrowRight } from 'lucide-react';
 import Confetti from '../components/Confetti';
@@ -187,14 +186,14 @@ export default function BirthdayCake() {
                 dalam hati satu per satu terkabul di tahun ini.
               </p>
 
-              <Link
-                to="/letter"
+              <a
+                href="#letter"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#C87596] underline-offset-4 hover:underline"
               >
                 <MailOpen className="h-4 w-4" />
                 Baca Surat Spesial Untukmu
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             </motion.div>
           )}
         </AnimatePresence>

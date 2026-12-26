@@ -1,23 +1,34 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Sparkles, Menu, X } from 'lucide-react';
 
 const navItems = [
-  { to: '/', label: 'Home' },
-  { to: '/memories', label: 'Memories' },
-  { to: '/wish', label: 'Make a Wish' },
-  { to: '/letter', label: 'Letter' },
+  { id: 'home', label: 'Home' },
+  { id: 'memories', label: 'Memories' },
+  { id: 'wish', label: 'Make a Wish' },
+  { id: 'letter', label: 'Letter' },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const scrollToSection = (id) => {
+    setMobileOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <header className="sticky top-0 z-30 px-4 pt-4 sm:px-6">
       <nav className="glass-card mx-auto flex max-w-5xl items-center justify-between rounded-full px-5 py-3">
-        <NavLink
-          to="/"
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection('home');
+          }}
           className="group flex items-center gap-2 text-[#795467] no-underline"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FCE4ED] text-[#C87596] transition-transform duration-300 group-hover:scale-110">
@@ -27,25 +38,22 @@ export default function Navbar() {
             Reta&apos;s Day
           </span>
           <Sparkles className="h-3.5 w-3.5 text-[#E8A6C1]" />
-        </NavLink>
+        </a>
 
         {/* Desktop Links */}
         <div className="hidden items-center gap-1.5 sm:flex">
           {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `relative rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300 ${
-                  isActive
-                    ? 'bg-[#FCE4ED] text-[#C87596] shadow-xs'
-                    : 'text-[#795467]/80 hover:bg-[#FCE4ED]/50 hover:text-[#C87596]'
-                }`
-              }
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(item.id);
+              }}
+              className="rounded-full px-4 py-1.5 text-sm font-medium text-[#795467]/85 transition-all duration-300 hover:bg-[#FCE4ED]/70 hover:text-[#C87596]"
             >
               {item.label}
-            </NavLink>
+            </a>
           ))}
         </div>
 
@@ -71,21 +79,17 @@ export default function Navbar() {
             className="glass-card mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-3xl p-3 sm:hidden"
           >
             {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
-                    isActive
-                      ? 'bg-[#FCE4ED] text-[#C87596]'
-                      : 'text-[#795467] hover:bg-[#FCE4ED]/50'
-                  }`
-                }
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.id);
+                }}
+                className="rounded-2xl px-4 py-2.5 text-sm font-medium text-[#795467] transition hover:bg-[#FCE4ED]/60 hover:text-[#C87596]"
               >
                 {item.label}
-              </NavLink>
+              </a>
             ))}
           </motion.div>
         )}

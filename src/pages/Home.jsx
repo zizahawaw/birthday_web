@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Gift, Heart, Images, Sparkles, Star } from 'lucide-react';
 import { soloPhotos } from '../data/photos';
@@ -55,22 +54,22 @@ export default function Home() {
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-            <Link
-              to="/wish"
+            <a
+              href="#wish"
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E8A6C1] to-[#C87596] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
             >
               <Gift className="h-4 w-4 transition-transform group-hover:rotate-12" />
               Open Your Surprise
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </a>
 
-            <Link
-              to="/memories"
+            <a
+              href="#memories"
               className="inline-flex items-center gap-2 rounded-full border border-[#E8A6C1] bg-white/80 px-6 py-3.5 text-sm font-semibold text-[#C87596] shadow-xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FCE4ED]"
             >
               <Images className="h-4 w-4" />
               Explore Memories
-            </Link>
+            </a>
           </div>
 
           {/* Tagline */}
